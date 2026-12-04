@@ -5,7 +5,7 @@
    confirms an inquiry. */
 (function () {
   var META_PIXEL_ID = "29588861224083661";
-  var GA4_ID = ""; // G-XXXXXXXXXX
+  var GA4_ID = "G-127WKCD6PQ";
 
   var optOut = false;
   try { optOut = navigator.globalPrivacyControl === true; } catch (e) {}
