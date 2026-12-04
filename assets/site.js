@@ -329,6 +329,8 @@
       })
         .then(function (res) {
           if (!res.ok) return res.text().then(function (t) { throw new Error(t); });
+          // Ad and analytics conversion (assets/tags.js); only the project type is sent, never what was typed.
+          try { if (window.prismTrackLead) window.prismTrackLead(TYPE_LABELS[typeSel.value] || typeSel.value); } catch (e) {}
           finish();
         })
         .catch(function (err) {
