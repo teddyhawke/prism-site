@@ -733,3 +733,8 @@ select.blank option { color: var(--black); background: var(--white); }
 /* Develop services: a picture of what you get, under the "included" list */
 .service-visual { margin: 24px 0 0; aspect-ratio: 16 / 10; overflow: hidden; background: #0d0d0f; }
 .service-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.service-media { margin-top: 24px; }
+.service-side .verticals-wrap { margin-top: 24px; }
+.service-side .verticals { max-width: none; }
+.media-caption { color: var(--graphite); font-size: 0.92rem; margin: 10px 0 0; }
+.media-caption a { color: inherit; text-underline-offset: 2px; }
