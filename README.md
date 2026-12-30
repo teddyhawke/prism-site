@@ -7,3 +7,7 @@ Source for prismentmt.com: a static, mobile-first site served by GitHub Pages. N
 - `assets/brand/` logo files extracted from the Prism logo pack
 
 Staging notes: text highlighted yellow is placeholder copy. The yellow banner and the `noindex` tag come out at launch.
+
+## Reel page: Spinasana (SPN 1)
+- Lead tile, three mosaic loops and the first vertical on `reel.html` all open `assets/video/spn-1.mp4` (720x1280, logo ending).
+- Loops: `assets/mosaic/spn-clip-1` to `-3`. Stills: `assets/stills/spn-ride-800/1600.webp`, `promo-spn-clip1.webp`.
