@@ -91,10 +91,9 @@
     .feat-lead > button { aspect-ratio: auto; height: 100%; min-height: 100%; }
     .feat-a { grid-column: span 2; }
     .feat-b { grid-column: span 2; }
-    .feat-c { grid-column: span 3; }
-    .feat-d { grid-column: span 3; }
-    .feat-c > *, .feat-d > * { aspect-ratio: 21 / 9; }
+    .feat-c, .feat-d, .feat-e { grid-column: span 2; }
   }
+  @media (max-width: 899px) { .feat-a { grid-column: 1 / -1; } }
 
   /* Verticals: every cut gets its own frame. Grid on desktop, swipe row on phones. */
   .verts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(5, 1fr); }
@@ -187,18 +186,18 @@
 
     <!-- 12 silent square loops from assets/mosaic/. Each opens the full piece it comes from. -->
     <div class="mz" aria-label="Moving frames from our work">
-      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/jw-clip-1.webp)" data-video="https://www.youtube-nocookie.com/embed/nJtvqaCMsAY?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="John Wolf Art Advisory, retreat promo" aria-label="Play John Wolf Art Advisory retreat promo"><video src="assets/mosaic/jw-clip-1.mp4" poster="assets/mosaic/jw-clip-1.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">John Wolf Art Advisory<small>Brand promo</small></span></button>
+      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/spn-clip-1.webp)" data-video="assets/video/spn-1.mp4" data-vertical="true" data-title="Spinasana, SPN 1" aria-label="Play the Spinasana New Year video"><video src="assets/mosaic/spn-clip-1.mp4" poster="assets/mosaic/spn-clip-1.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Spinasana<small>Brand promo</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wfam-clip-7.webp)" data-video="https://www.youtube-nocookie.com/embed/kYAuOELVrbk?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Won't Forget About Me, Desiree Rose" aria-label="Play Won't Forget About Me music video"><video src="assets/mosaic/wfam-clip-7.mp4" poster="assets/mosaic/wfam-clip-7.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Won't Forget About Me<small>Music video</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wlkrs-clip-3.webp)" data-video="https://www.youtube-nocookie.com/embed/RRduHV5Navg?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Walkers teaser" aria-label="Play the Walkers teaser"><video src="assets/mosaic/wlkrs-clip-3.mp4" poster="assets/mosaic/wlkrs-clip-3.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Walkers<small>Short film</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/ib-clip-3.webp)" data-video="assets/video/ib-1.mp4" data-vertical="true" data-title="Intrnet Boyfriend, IB 1" aria-label="Play Intrnet Boyfriend artist promo"><video src="assets/mosaic/ib-clip-3.mp4" poster="assets/mosaic/ib-clip-3.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Intrnet Boyfriend<small>Artist promo</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/bt-clip-6.webp)" data-video="https://www.instagram.com/p/DU8nStxjzQG/embed/" data-vertical="true" data-title="Borrowed Time, promo 1" aria-label="Play a Borrowed Time promo"><video src="assets/mosaic/bt-clip-6.mp4" poster="assets/mosaic/bt-clip-6.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Borrowed Time<small>Short film promo</small></span></button>
-      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wfam-clip-2.webp)" data-video="https://www.youtube-nocookie.com/embed/kYAuOELVrbk?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Won't Forget About Me, Desiree Rose" aria-label="Play Won't Forget About Me music video"><video src="assets/mosaic/wfam-clip-2.mp4" poster="assets/mosaic/wfam-clip-2.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Won't Forget About Me<small>Music video</small></span></button>
+      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/jw-clip-1.webp)" data-video="https://www.youtube-nocookie.com/embed/nJtvqaCMsAY?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="John Wolf Art Advisory, retreat promo" aria-label="Play John Wolf Art Advisory retreat promo"><video src="assets/mosaic/jw-clip-1.mp4" poster="assets/mosaic/jw-clip-1.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">John Wolf Art Advisory<small>Brand promo</small></span></button>
+      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/spn-clip-2.webp)" data-video="assets/video/spn-1.mp4" data-vertical="true" data-title="Spinasana, SPN 1" aria-label="Play the Spinasana New Year video"><video src="assets/mosaic/spn-clip-2.mp4" poster="assets/mosaic/spn-clip-2.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Spinasana<small>Brand promo</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wlkrs-clip-6.webp)" data-video="https://www.youtube-nocookie.com/embed/RRduHV5Navg?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Walkers teaser" aria-label="Play the Walkers teaser"><video src="assets/mosaic/wlkrs-clip-6.mp4" poster="assets/mosaic/wlkrs-clip-6.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Walkers<small>Short film</small></span></button>
-      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/bt-clip-4.webp)" data-video="https://www.instagram.com/p/DUlcKTbEi-8/embed/" data-vertical="true" data-title="Borrowed Time, promo 2" aria-label="Play a Borrowed Time promo"><video src="assets/mosaic/bt-clip-4.mp4" poster="assets/mosaic/bt-clip-4.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Borrowed Time<small>Short film promo</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/ib-clip-2.webp)" data-video="assets/video/ib-1.mp4" data-vertical="true" data-title="Intrnet Boyfriend, IB 1" aria-label="Play Intrnet Boyfriend artist promo"><video src="assets/mosaic/ib-clip-2.mp4" poster="assets/mosaic/ib-clip-2.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Intrnet Boyfriend<small>Artist promo</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wfam-clip-6.webp)" data-video="https://www.youtube-nocookie.com/embed/kYAuOELVrbk?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Won't Forget About Me, Desiree Rose" aria-label="Play Won't Forget About Me music video"><video src="assets/mosaic/wfam-clip-6.mp4" poster="assets/mosaic/wfam-clip-6.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Won't Forget About Me<small>Music video</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/bt-clip-2.webp)" data-video="https://www.instagram.com/p/DUZGi16lF1x/embed/" data-vertical="true" data-title="Borrowed Time, promo 3" aria-label="Play a Borrowed Time promo"><video src="assets/mosaic/bt-clip-2.mp4" poster="assets/mosaic/bt-clip-2.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Borrowed Time<small>Short film promo</small></span></button>
-      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wlkrs-clip-1.webp)" data-video="https://www.youtube-nocookie.com/embed/RRduHV5Navg?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Walkers teaser" aria-label="Play the Walkers teaser"><video src="assets/mosaic/wlkrs-clip-1.mp4" poster="assets/mosaic/wlkrs-clip-1.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Walkers<small>Short film</small></span></button>
+      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/spn-clip-3.webp)" data-video="assets/video/spn-1.mp4" data-vertical="true" data-title="Spinasana, SPN 1" aria-label="Play the Spinasana New Year video"><video src="assets/mosaic/spn-clip-3.mp4" poster="assets/mosaic/spn-clip-3.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Spinasana<small>Brand promo</small></span></button>
     </div>
   </div>
 </section>
@@ -210,33 +209,39 @@
     </div>
     <div class="feats">
       <article class="feat feat-lead">
-        <button type="button" data-video="https://www.youtube-nocookie.com/embed/nJtvqaCMsAY?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="John Wolf Art Advisory, retreat promo" aria-label="Play John Wolf Art Advisory retreat promo">
-          <img src="assets/stills/jw-retreat-1600.webp" srcset="assets/stills/jw-retreat-800.webp 800w, assets/stills/jw-retreat-1600.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" alt="John Wolf interviewed in a garden for his retreat promo" width="1600" height="900" decoding="async" style="object-position:45% 40%">
-          <span class="badge">Client</span>
-          <span class="cap"><span><b>John Wolf Art Advisory</b><span>Interview-led promo for a Costa Rica retreat. Developed, produced and edited by Prism.</span></span><span class="go" aria-hidden="true"></span></span>
+        <button type="button" data-video="assets/video/spn-1.mp4" data-vertical="true" data-title="Spinasana, SPN 1" aria-label="Play the Spinasana New Year video">
+          <img src="assets/stills/spn-ride-1600.webp" srcset="assets/stills/spn-ride-800.webp 800w, assets/stills/spn-ride-1600.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" alt="Four riders on spin bikes in a studio lit magenta and blue" width="1600" height="900" decoding="async">
+          <span class="cap"><span><b>Spinasana</b><span>New Year video for a Pasadena spin and yoga studio. Shot and edited by Prism.</span></span><span class="go" aria-hidden="true"></span></span>
         </button>
       </article>
       <article class="feat feat-a">
+        <button type="button" data-video="https://www.youtube-nocookie.com/embed/nJtvqaCMsAY?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="John Wolf Art Advisory, retreat promo" aria-label="Play John Wolf Art Advisory retreat promo">
+          <img src="assets/stills/jw-retreat-1600.webp" srcset="assets/stills/jw-retreat-800.webp 800w, assets/stills/jw-retreat-1600.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" alt="John Wolf interviewed in a garden for his retreat promo" width="1600" height="900" loading="lazy" decoding="async" style="object-position:45% 40%">
+          <span class="badge">Client</span>
+          <span class="cap"><span><b>John Wolf Art Advisory</b><span>Interview-led retreat promo</span></span><span class="go" aria-hidden="true"></span></span>
+        </button>
+      </article>
+      <article class="feat feat-b">
         <button type="button" data-video="https://www.youtube-nocookie.com/embed/kYAuOELVrbk?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Won't Forget About Me, Desiree Rose" aria-label="Play Won't Forget About Me music video">
           <img src="assets/stills/wfam-field-800.webp" srcset="assets/stills/wfam-field-800.webp 800w, assets/stills/wfam-field-1600.webp 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="A couple embracing in a golden field" width="800" height="432" loading="lazy" decoding="async" style="object-position:38% 45%">
           <span class="cap"><span><b>Won't Forget About Me</b><span>Music video, Desiree Rose</span></span><span class="go" aria-hidden="true"></span></span>
         </button>
       </article>
-      <article class="feat feat-b">
+      <article class="feat feat-c">
         <button type="button" data-video="https://www.youtube-nocookie.com/embed/RRduHV5Navg?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Walkers teaser" aria-label="Play the Walkers teaser">
           <img src="assets/stills/walkers-gas-station-800.webp" srcset="assets/stills/walkers-gas-station-800.webp 800w, assets/stills/walkers-gas-station-1600.webp 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="A woman alone at a desert gas station at night" width="800" height="555" loading="lazy" decoding="async" style="object-position:60% 50%">
           <span class="cap"><span><b>Walkers</b><span>Short film teaser</span></span><span class="go" aria-hidden="true"></span></span>
         </button>
       </article>
-      <article class="feat feat-c">
+      <article class="feat feat-d">
         <button type="button" data-video="https://www.youtube-nocookie.com/embed/bN51QS3mofM?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Dancing Art Dealer, pitch teaser" aria-label="Play Dancing Art Dealer pitch teaser">
-          <img src="assets/stills/jw-dad-smoke-800.webp" srcset="assets/stills/jw-dad-smoke-800.webp 800w, assets/stills/jw-dad-smoke-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 50vw" alt="A man in turquoise jewelry covers his face as smoke rises" width="800" height="450" loading="lazy" decoding="async" style="object-position:55% 35%">
+          <img src="assets/stills/jw-dad-smoke-800.webp" srcset="assets/stills/jw-dad-smoke-800.webp 800w, assets/stills/jw-dad-smoke-1600.webp 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="A man in turquoise jewelry covers his face as smoke rises" width="800" height="450" loading="lazy" decoding="async" style="object-position:55% 35%">
           <span class="cap"><span><b>Dancing Art Dealer</b><span>Docuseries pitch teaser, edit and post</span></span><span class="go" aria-hidden="true"></span></span>
         </button>
       </article>
-      <article class="feat feat-d">
+      <article class="feat feat-e">
         <a href="https://borrowedtime.prismentmt.com/" target="_blank" rel="noopener" aria-label="Borrowed Time film page (opens in a new tab)">
-          <img src="assets/stills/borrowed-time-red-jacket-800.webp" srcset="assets/stills/borrowed-time-red-jacket-800.webp 800w, assets/stills/borrowed-time-red-jacket-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 50vw" alt="A woman in a red jacket, still from Borrowed Time" width="800" height="555" loading="lazy" decoding="async">
+          <img src="assets/stills/borrowed-time-red-jacket-800.webp" srcset="assets/stills/borrowed-time-red-jacket-800.webp 800w, assets/stills/borrowed-time-red-jacket-1600.webp 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="A woman in a red jacket, still from Borrowed Time" width="800" height="555" loading="lazy" decoding="async">
           <span class="cap"><span><b>Borrowed Time</b><span>22-minute short, told in reverse</span></span><span class="go out" aria-hidden="true"></span></span>
         </a>
       </article>
@@ -251,6 +256,7 @@
       <p>Vertical cuts planned and shot alongside each project.</p>
     </div>
     <ul class="verts">
+      <li><button type="button" data-video="assets/video/spn-1.mp4" data-vertical="true" data-title="Spinasana, SPN 1" aria-label="Play the Spinasana New Year video"><img src="assets/stills/promo-spn-clip1.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="vcap">Spinasana<small>Spin and yoga studio</small></span></button></li>
       <li><button type="button" data-video="assets/video/ib-1.mp4" data-vertical="true" data-title="Intrnet Boyfriend, IB 1" aria-label="Play Intrnet Boyfriend artist promo"><img src="assets/stills/promo-ib-cover.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="vcap">Intrnet Boyfriend<small>Artist promo</small></span></button></li>
       <li><button type="button" data-video="https://www.youtube-nocookie.com/embed/V3yPUJN8428?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-vertical="true" data-title="Won't Forget About Me, cut 1" aria-label="Play Won't Forget About Me vertical cut 1"><img src="assets/stills/promo-wfam-cut1.webp?v=202610281441" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcap">Won't Forget About Me<small>Music video cut</small></span></button></li>
       <li><button type="button" data-video="https://www.instagram.com/p/DeXXGMupA72/embed/" data-vertical="true" data-title="Walkers, WLKRS 1" aria-label="Play Walkers vertical cut 1"><img src="assets/stills/promo-walkers-clip1.webp?v=20261029122853" alt="" width="360" height="640" loading="lazy" decoding="async"><span class="vcap">Walkers<small>Film campaign</small></span></button></li>
@@ -259,7 +265,6 @@
       <li><button type="button" data-video="https://www.instagram.com/p/DekPBrOJsYu/embed/" data-vertical="true" data-title="Walkers, WLKRS 2" aria-label="Play Walkers vertical cut 2"><img src="assets/stills/promo-walkers-clip2.webp?v=20261029122341" alt="" width="360" height="640" loading="lazy" decoding="async"><span class="vcap">Walkers<small>Behind the scenes</small></span></button></li>
       <li><button type="button" data-video="https://www.instagram.com/p/DUlcKTbEi-8/embed/" data-vertical="true" data-title="Borrowed Time, promo 2" aria-label="Play Borrowed Time vertical cut 2"><img src="assets/stills/promo-bt-clip2.webp?v=20261028144113" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcap">Borrowed Time<small>Script to screen</small></span></button></li>
       <li><button type="button" data-video="https://www.youtube-nocookie.com/embed/wuFvSMK1H1c?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-vertical="true" data-title="Won't Forget About Me, cut 3" aria-label="Play Won't Forget About Me vertical cut 3"><img src="assets/stills/promo-wfam-cut3.webp?v=202610281441" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcap">Won't Forget About Me<small>Music video cut</small></span></button></li>
-      <li><button type="button" data-video="https://www.instagram.com/p/DdzTvRhxUWy/embed/" data-vertical="true" data-title="Walkers, WLKRS 3" aria-label="Play Walkers vertical cut 3"><img src="assets/stills/promo-walkers-clip3.webp?v=20261029122853" alt="" width="360" height="640" loading="lazy" decoding="async"><span class="vcap">Walkers<small>Teaser announcement</small></span></button></li>
       <li><button type="button" data-video="https://www.instagram.com/p/DUZGi16lF1x/embed/" data-vertical="true" data-title="Borrowed Time, promo 3" aria-label="Play Borrowed Time vertical cut 3"><img src="assets/stills/promo-bt-clip3.webp?v=20261028144113" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcap">Borrowed Time<small>Film campaign</small></span></button></li>
     </ul>
     <p class="swipe-hint">Swipe for more &rarr;</p>
