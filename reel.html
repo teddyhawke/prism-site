@@ -58,6 +58,9 @@
   .mz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .mz-tile { position: relative; aspect-ratio: 1; overflow: hidden; background: #111 center / cover no-repeat; border: 0; padding: 0; cursor: pointer; }
   .mz-tile video, .mz-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mz-still { animation: mz-push 7s ease-in-out infinite alternate; }
+  @keyframes mz-push { from { transform: scale(1); } to { transform: scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { .mz-still { animation: none; } }
   .mz-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7), transparent 45%); opacity: 0; transition: opacity .2s; }
   .mz-label { position: absolute; left: 8px; right: 8px; bottom: 7px; z-index: 2; font: 600 .78rem/1.15 var(--font); color: var(--white); text-align: left; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
   .mz-label small { display: block; font-weight: 500; color: #cfcfcf; }
@@ -184,7 +187,7 @@
       </div>
     </div>
 
-    <!-- 12 silent square loops from assets/mosaic/. Each opens the full piece it comes from. -->
+    <!-- 11 silent square loops and one slow-push still from assets/mosaic/. Each opens the full piece it comes from. -->
     <div class="mz" aria-label="Moving frames from our work">
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/spn-clip-1.webp)" data-video="assets/video/spn-1.mp4" data-vertical="true" data-title="Spinasana, SPN 1" aria-label="Play the Spinasana New Year video"><video src="assets/mosaic/spn-clip-1.mp4" poster="assets/mosaic/spn-clip-1.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Spinasana<small>Brand promo</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wfam-clip-7.webp)" data-video="https://www.youtube-nocookie.com/embed/kYAuOELVrbk?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Won't Forget About Me, Desiree Rose" aria-label="Play Won't Forget About Me music video"><video src="assets/mosaic/wfam-clip-7.mp4" poster="assets/mosaic/wfam-clip-7.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Won't Forget About Me<small>Music video</small></span></button>
@@ -197,7 +200,7 @@
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/ib-clip-2.webp)" data-video="assets/video/ib-1.mp4" data-vertical="true" data-title="Intrnet Boyfriend, IB 1" aria-label="Play Intrnet Boyfriend artist promo"><video src="assets/mosaic/ib-clip-2.mp4" poster="assets/mosaic/ib-clip-2.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Intrnet Boyfriend<small>Artist promo</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wfam-clip-6.webp)" data-video="https://www.youtube-nocookie.com/embed/kYAuOELVrbk?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Won't Forget About Me, Desiree Rose" aria-label="Play Won't Forget About Me music video"><video src="assets/mosaic/wfam-clip-6.mp4" poster="assets/mosaic/wfam-clip-6.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Won't Forget About Me<small>Music video</small></span></button>
       <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/bt-clip-2.webp)" data-video="https://www.instagram.com/p/DUZGi16lF1x/embed/" data-vertical="true" data-title="Borrowed Time, promo 3" aria-label="Play a Borrowed Time promo"><video src="assets/mosaic/bt-clip-2.mp4" poster="assets/mosaic/bt-clip-2.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Borrowed Time<small>Short film promo</small></span></button>
-      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/spn-clip-3.webp)" data-video="assets/video/spn-1.mp4" data-vertical="true" data-title="Spinasana, SPN 1" aria-label="Play the Spinasana New Year video"><video src="assets/mosaic/spn-clip-3.mp4" poster="assets/mosaic/spn-clip-3.webp" muted loop playsinline preload="metadata"></video><span class="mz-label">Spinasana<small>Brand promo</small></span></button>
+      <button class="mz-tile" type="button" style="background-image:url(assets/mosaic/wlkrs-driver.webp)" data-video="https://www.youtube-nocookie.com/embed/RRduHV5Navg?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-title="Walkers teaser" aria-label="Play the Walkers teaser"><img class="mz-still" src="assets/mosaic/wlkrs-driver.webp" alt=""><span class="mz-label">Walkers<small>Short film</small></span></button>
     </div>
   </div>
 </section>
@@ -324,7 +327,7 @@
       var img = new Image();
       img.alt = "";
       img.onload = function () { v.pause(); v.replaceWith(img); };
-      img.src = v.getAttribute("src").replace(".mp4", "-loop.webp");
+      img.src = v.getAttribute("src").replace(".mp4", "-loop.webp?v=2");
     };
     var play = function (v) {
       if (v._swapped) return;
