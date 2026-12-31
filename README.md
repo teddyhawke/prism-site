@@ -10,5 +10,5 @@ Staging notes: text highlighted yellow is placeholder copy. The yellow banner an
 
 ## Reel page: Spinasana (SPN 1)
 - Lead tile, two mosaic loops and the first vertical on `reel.html` all open `assets/video/spn-1.mp4` (720x1280, logo ending).
-- Loops: `assets/mosaic/spn-clip-1` and `-2`. Stills: `assets/stills/spn-laugh-800/1600.webp`, `promo-spn-clip1.webp`.
-- Every mosaic loop on `reel.html` also needs a `-loop.webp` next to its `.mp4`: phones that block video autoplay (iPhone Low Power Mode) show that animated image instead. Make them at the full 24 fps, or they look choppy.
+- Loops: `assets/mosaic/spn-clip-1` and `-2`. Stills: `assets/stills/spn-hair-800/1600.webp`, `promo-spn-clip1.webp`.
+- Every mosaic loop on `reel.html` also needs a `-loop.webp` next to its `.mp4`: phones that block video autoplay (iPhone Low Power Mode) show that animated image instead. Make them at the full 24 fps, or they look choppy, and with every frame a keyframe (Pillow: kmin=0, kmax=1), or they turn blocky.
