@@ -366,8 +366,8 @@
 <template id="choose-spinasana">
   <h3 class="choose-head">SPINASANA</h3>
   <div class="choose">
-    <button type="button" data-src="assets/video/spn-1.mp4" data-shape="vertical" data-name="SPINASANA, Instagram ad"><i><img src="assets/stills/promo-spn-ad.webp" alt=""></i><span>Instagram ad<small>Paid ad, 26 sec</small></span></button>
-    <button type="button" data-src="assets/video/spn-hero.mp4" data-src-phone="assets/video/spn-hero-phone.mp4" data-loop="true" data-name="SPINASANA, website hero video"><i><img src="assets/stills/promo-spn-hero.webp" alt=""></i><span>Website hero video<small>Homepage loop, 12 sec</small></span></button>
+    <button type="button" data-src="assets/video/spn-1.mp4" data-shape="vertical" data-name="SPINASANA, Instagram ad"><i><img src="assets/stills/promo-spn-ad.webp" alt=""></i><span>Instagram ad<small>New Year paid ad</small></span></button>
+    <button type="button" data-src="assets/video/spn-hero-site.mp4" data-src-phone="assets/video/spn-hero-site-phone.mp4" data-name="SPINASANA, website hero video"><i><img src="assets/stills/promo-spn-hero-site.webp" alt=""></i><span>Website hero video<small>Homepage mockup</small></span></button>
   </div>
 </template>
 <script>
@@ -388,7 +388,6 @@
       var v = document.createElement("video");
       v.src = phone ? b.getAttribute("data-src-phone") : b.getAttribute("data-src");
       v.controls = v.autoplay = v.playsInline = true;
-      v.loop = b.hasAttribute("data-loop");
       v.title = b.getAttribute("data-name");
       reset();
       if (b.getAttribute("data-shape") === "vertical") frame.classList.add("vertical");
