@@ -150,7 +150,23 @@
     .reel-head p { display: none; }
   }
 
-  @media (prefers-reduced-motion: reduce) { .feat img, .verts img { transition: none; } }
+  /* Featured tile with two videos: the player opens on a choice, then plays the pick. */
+  .player-frame.choosing { aspect-ratio: auto; background: none; max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  .player-frame.portrait { aspect-ratio: 4 / 5; }
+  .choose-head { margin: 0 0 14px; color: var(--white); font: 600 clamp(1.3rem, 3vw, 1.8rem)/1.1 var(--font); letter-spacing: -0.02em; }
+  .choose { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choose button { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; color: var(--white); }
+  .choose i { display: block; aspect-ratio: 4 / 5; max-height: 58vh; width: 100%; overflow: hidden; background: #111; }
+  @media (max-height: 500px) { .choose i { max-height: 42vh; } .choose-head { margin-bottom: 8px; } }
+  .choose img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .6s ease; }
+  .choose button:hover img, .choose button:focus-visible img { transform: scale(1.035); }
+  .choose button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+  .choose span { display: block; padding: 12px 2px 0; font: 600 clamp(1rem, 2.4vw, 1.3rem)/1.15 var(--font); letter-spacing: -0.01em; }
+  .choose small { display: block; margin-top: 4px; color: #d0d0d0; font: 500 .84rem/1.25 var(--font); letter-spacing: 0; }
+  .player-back { float: left; min-height: 44px; padding: 0 16px; background: none; color: var(--white); border: 1px solid #6a6a6a; font: 600 1rem var(--font); cursor: pointer; }
+  .player-back[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .choose img { transition: none; } .feat img, .verts img { transition: none; } }
 </style>
 <script src="assets/tags.js?v=202612031755" async></script>
 </head>
@@ -209,10 +225,10 @@
     </div>
     <div class="feats">
       <article class="feat feat-lead">
-        <button type="button" data-video="assets/video/spn-1.mp4" data-vertical="true" data-title="SPINASANA, SPN 1" aria-label="Play the Spinasana New Year video">
+        <button type="button" data-choose="spinasana" aria-haspopup="dialog" aria-label="Spinasana: choose the Instagram ad or the website hero video">
           <img src="assets/stills/spn-hair-1600.webp" srcset="assets/stills/spn-hair-800.webp 800w, assets/stills/spn-hair-1600.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" alt="A rider mid hair flip, backlit, in a spin studio lit purple and blue" width="1600" height="900" decoding="async">
           <span class="badge">Client</span>
-          <span class="cap"><span><b>SPINASANA</b><span>New Year video for a Pasadena spin and yoga studio. Shot and edited by Prism.</span></span><span class="go" aria-hidden="true"></span></span>
+          <span class="cap"><span><b>SPINASANA</b><span>Instagram ad and website hero video for a Pasadena spin and yoga studio. Shot and edited by Prism.</span></span><span class="go" aria-hidden="true"></span></span>
         </button>
       </article>
       <article class="feat feat-a">
@@ -307,6 +323,7 @@
 </footer>
 <div class="thumb-cta"><a class="btn btn-solid btn-cut" href="start.html">Start a project</a></div>
 <dialog class="player" id="player" aria-label="Video player">
+  <button class="player-back" type="button" hidden>Both videos</button>
   <button class="player-close" type="button">Close</button>
   <div class="player-frame"></div>
 </dialog>
@@ -344,6 +361,48 @@
     document.addEventListener("visibilitychange", function () {
       if (!document.hidden) vids.forEach(function (v) { if (v._on) play(v); });
     });
+  })();
+</script>
+<template id="choose-spinasana">
+  <h3 class="choose-head">SPINASANA</h3>
+  <div class="choose">
+    <button type="button" data-src="assets/video/spn-1.mp4" data-shape="vertical" data-name="SPINASANA, Instagram ad"><i><img src="assets/stills/promo-spn-ad.webp" alt=""></i><span>Instagram ad<small>Paid ad, 26 sec</small></span></button>
+    <button type="button" data-src="assets/video/spn-hero.mp4" data-src-phone="assets/video/spn-hero-phone.mp4" data-loop="true" data-name="SPINASANA, website hero video"><i><img src="assets/stills/promo-spn-hero.webp" alt=""></i><span>Website hero video<small>Homepage loop, 12 sec</small></span></button>
+  </div>
+</template>
+<script>
+  /* Two videos behind one featured tile. Shares the player dialog with site.js. */
+  (function () {
+    var player = document.getElementById("player");
+    if (!player || typeof player.showModal !== "function") return;
+    var frame = player.querySelector(".player-frame"), back = player.querySelector(".player-back"), tpl = null, last = 0;
+    var reset = function () { frame.innerHTML = ""; frame.classList.remove("choosing", "portrait", "vertical"); back.hidden = true; };
+    var choose = function () {
+      reset();
+      frame.classList.add("choosing");
+      frame.appendChild(tpl.content.cloneNode(true));
+      frame.querySelectorAll(".choose button").forEach(function (b, i) { b.addEventListener("click", function () { last = i; play(b); }); });
+    };
+    var play = function (b) {
+      var phone = b.getAttribute("data-src-phone") && matchMedia("(max-width: 699px) and (orientation: portrait)").matches;
+      var v = document.createElement("video");
+      v.src = phone ? b.getAttribute("data-src-phone") : b.getAttribute("data-src");
+      v.controls = v.autoplay = v.playsInline = true;
+      v.loop = b.hasAttribute("data-loop");
+      v.title = b.getAttribute("data-name");
+      reset();
+      if (b.getAttribute("data-shape") === "vertical") frame.classList.add("vertical");
+      if (phone) frame.classList.add("portrait");
+      frame.appendChild(v);
+      back.hidden = false;
+      back.focus();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    document.querySelectorAll("[data-choose]").forEach(function (t) {
+      t.addEventListener("click", function () { tpl = document.getElementById("choose-" + t.getAttribute("data-choose")); last = 0; choose(); player.showModal(); frame.querySelector(".choose button").focus({ focusVisible: false }); });
+    });
+    back.addEventListener("click", function () { choose(); frame.querySelectorAll(".choose button")[last].focus(); });
+    player.addEventListener("close", reset);
   })();
 </script>
 <script data-goatcounter="https://prismentmt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
